@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPORT DELIVERY CONTROL — Tek Sayfalık Executive Brief</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      color: #172435;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    /* Header */
+    .header {
+      background: #14243a;
+      color: #ffffff;
+      padding: 18px 28px 16px 28px;
+      border-bottom: 4px solid #d69b31;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      background: #d69b31;
+      color: #14243a;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .header-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .doc-tag {
+      display: inline-block;
+      background: rgba(214, 155, 49, 0.2);
+      border: 1px solid #d69b31;
+      color: #f6d58a;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+    .doc-meta {
+      font-size: 9px;
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+
+    /* Reference KPI Strip */
+    .ref-strip {
+      background: #f5f7fa;
+      border-bottom: 1px solid #dce3ea;
+      padding: 10px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .ref-item {
+      border-left: 3px solid #1d3553;
+      padding-left: 10px;
+    }
+    .ref-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ref-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #14243a;
+      margin-top: 1px;
+    }
+    .ref-sub {
+      font-size: 8.2px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    /* Body Content */
+    .body {
+      padding: 16px 28px 12px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #dce3ea;
+      padding-bottom: 3px;
+    }
+    .sec-num {
+      background: #14243a;
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 1.5px 5.5px;
+      border-radius: 3px;
+    }
+    .sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #14243a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid #dce3ea;
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .card-soft {
+      border: 1px solid #dce3ea;
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: #f5f7fa;
+    }
+
+    p.body-text {
+      font-size: 9.2px;
+      line-height: 1.48;
+      color: #334155;
+    }
+    ul.clean {
+      list-style: none;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    ul.clean li {
+      font-size: 9px;
+      line-height: 1.4;
+      color: #1e293b;
+      padding-left: 11px;
+      position: relative;
+    }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1d3553;
+    }
+    ul.clean.danger li::before {
+      background: #c74747;
+    }
+    ul.clean.success li::before {
+      background: #16845b;
+    }
+
+    /* Core Modules Strip */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .mod-box {
+      border: 1px solid #dce3ea;
+      border-top: 3px solid #1d3553;
+      border-radius: 4px;
+      padding: 8px 9px;
+      background: #ffffff;
+    }
+    .mod-box.highlight {
+      border-top-color: #d69b31;
+      background: #fffcf5;
+    }
+    .mod-name {
+      font-size: 9.2px;
+      font-weight: 700;
+      color: #14243a;
+    }
+    .mod-desc {
+      font-size: 8px;
+      line-height: 1.38;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    /* Business Value Cards */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+    .val-card {
+      border: 1px solid #dce3ea;
+      border-radius: 5px;
+      padding: 9px 10px;
+      background: #f5f7fa;
+      border-left: 3px solid #16845b;
+    }
+    .val-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: #14243a;
+    }
+    .val-text {
+      font-size: 7.9px;
+      line-height: 1.38;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    /* Tech pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .pill {
+      font-size: 8px;
+      font-weight: 600;
+      color: #14243a;
+      background: #eef2f6;
+      border: 1px solid #d1dbe5;
+      border-radius: 3px;
+      padding: 2.5px 6.5px;
+    }
+
+    .kv-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.3px;
+      border-bottom: 1px dashed #dce3ea;
+      padding-bottom: 3px;
+    }
+    .kv:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .kv-k {
+      color: #64748b;
+      font-weight: 600;
+    }
+    .kv-v {
+      color: #14243a;
+      font-weight: 700;
+    }
+
+    /* Demo CTA Box */
+    .cta-box {
+      background: #14243a;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .cta-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f6d58a;
+      letter-spacing: 0.3px;
+    }
+    .cta-text {
+      font-size: 8.5px;
+      color: #e2e8f0;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .cta-links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .link-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 8px;
+    }
+    .link-chip span {
+      display: block;
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      margin-bottom: 1px;
+    }
+    .link-chip a, .link-chip strong {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid #dce3ea;
+      background: #f5f7fa;
+      padding: 9px 28px;
+      font-size: 7.4px;
+      color: #64748b;
+      line-height: 1.38;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge-demo {
+      background: #d69b31;
+      color: #14243a;
+      font-weight: 800;
+      font-size: 7px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-box">EDC</div>
+        <div>
+          <div class="brand-title">EXPORT DELIVERY CONTROL</div>
+          <div class="brand-sub">Order-to-Delivery Assurance Platform &nbsp;·&nbsp; Kurumsal İhracat Operasyon Kontrol PoC</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="doc-tag" lang="en">Executive Brief · v1.0</div>
+        <div class="doc-meta">Savunma &amp; Özel Maksatlı Araç İhracat Senaryosu &nbsp;|&nbsp; Aralık 2026</div>
+      </div>
+    </header>
+
+    <!-- PUBLIC REFERENCE STRIP -->
+    <section class="ref-strip">
+      <div class="ref-item">
+        <div class="ref-label">Referans Sözleşme</div>
+        <div class="ref-val">$24.399.000</div>
+        <div class="ref-sub">Kamuya açık referans tutar</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-label">Toplam Araç Filosu</div>
+        <div class="ref-val">44 Araç</div>
+        <div class="ref-sub">33 × 4x4 &nbsp;·&nbsp; 11 × 6x4</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-label">Teslimat Süresi</div>
+        <div class="ref-val">300 Gün</div>
+        <div class="ref-sub">Takvim günü (referans)</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-label">Planlanan Teslimat</div>
+        <div class="ref-val">2027</div>
+        <div class="ref-sub">Simüle edilmiş 4 parti</div>
+      </div>
+    </section>
+
+    <!-- MAIN BODY -->
+    <main class="body">
+      <!-- 01 PROBLEM & SOLUTION SUMMARY -->
+      <div class="grid-2">
+        <div>
+          <div class="section-head">
+            <span class="sec-num">01</span>
+            <h2 class="sec-title">Problem</h2>
+          </div>
+          <div class="card">
+            <p class="body-text">
+              Çoklu konfigürasyona sahip ihracat araç projelerinde sipariş, tedarik, üretim, kalite kontrol ve teslimat verileri çoğu zaman birbirinden kopuk tablolarda izlenir. Bu durum kritik risklerin geç fark edilmesine yol açar.
+            </p>
+            <ul class="clean danger">
+              <li>Bir tedarikçideki 15 günlük gecikmenin <strong>hangi araçları ve partileri</strong> etkileyeceği anında görülemez.</li>
+              <li>Kalite kontrol eksikleri veya eksik belgeler teslimat öncesinde <strong>manuel kontrole</strong> bağlı kalır.</li>
+              <li>Yöneticiler proje riskini ve gerçek araç bazlı ilerlemeyi <strong>tek ekrandan</strong> takip etmekte zorlanır.</li>
+              <li>Gecikme aksiyonları proaktif değil, sorun yaşandıktan sonra <strong>reaktif</strong> alınır.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <span class="sec-num">02</span>
+            <h2 class="sec-title">Çözüm</h2>
+          </div>
+          <div class="card">
+            <p class="body-text">
+              <strong>Export Delivery Control</strong>, mevcut ERP sistemlerinin yerine geçmeden onlarla birlikte çalışabilecek; siparişten teslimata tüm operasyonel zinciri tek merkezde birleştiren bir <strong>karar destek platformu PoC’sidir</strong>.
+            </p>
+            <ul class="clean success">
+              <li><strong>Merkezi Teslimat Uygunluk Kapısı:</strong> Üretim, tedarik, zorunlu kalite testleri ve belgeler tamamlanmadan hiçbir araç <em>Teslimata Hazır</em> olamaz.</li>
+              <li><strong>Otomatik Termin Takibi:</strong> Süresi geçmiş ve teslimatı tamamlanmamış siparişler otomatik <em>Delayed</em> olarak işaretlenir.</li>
+              <li><strong>Deterministik What-If Simülatörü:</strong> 5 / 10 / 15 / 30 günlük tedarik gecikmesinin etkisini canlı veriyi bozmadan hesaplar.</li>
+              <li><strong>Denetim İzi (Audit Log):</strong> Tüm statü ve kalite değişiklikleri rol ve zaman damgasıyla kaydedilir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 PLATFORM MODULES -->
+      <div>
+        <div class="section-head">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">Platform Modülleri (Canlı &amp; Etkileşimli MVP)</h2>
+        </div>
+        <div class="modules-grid">
+          <div class="mod-box">
+            <div class="mod-name">Project Overview</div>
+            <div class="mod-desc">Veritabanından canlı hesaplanan 8 tıklanabilir KPI kartı, aşama ilerleme grafiği, 4x4/6x4 dağılımı, kritik tedarik listesi ve açık aksiyonlar.</div>
+          </div>
+          <div class="mod-box">
+            <div class="mod-name">Vehicle Tracking (44 Araç)</div>
+            <div class="mod-desc">PNP-001..PNP-044 için arama, filtreleme, sıralama, sayfalama, CSV dışa aktarma, 6 aşamalı süreç çizelgesi ve kontrollü statü geçişleri.</div>
+          </div>
+          <div class="mod-box">
+            <div class="mod-name">Supplier Readiness</div>
+            <div class="mod-desc">5 demo tedarikçi, 10 kritik bileşen, 17 satın alma kalemi için CRUD yönetimi, araç-bileşen eşleşmesi ve otomatik gecikme tespiti.</div>
+          </div>
+          <div class="mod-box">
+            <div class="mod-name">Quality &amp; Acceptance</div>
+            <div class="mod-desc">Araç başına 7 kontrol kategorisi (zorunlu/opsiyonel). Başarısız kayıtlarda neden ve düzeltici aksiyon açıklaması zorunluluğu.</div>
+          </div>
+          <div class="mod-box">
+            <div class="mod-name">Delivery Management</div>
+            <div class="mod-desc">4 teslimat partisi yönetimi, parti oluşturma, araç yeniden atama ve her araç için anlık Teslimat Uygunluk Kapısı doğrulaması.</div>
+          </div>
+          <div class="mod-box highlight">
+            <div class="mod-name">What-If Risk Simulator ★</div>
+            <div class="mod-desc">Tedarikçi + bileşen + gecikme süresi seçimiyle mükerrer sayım yapmadan etkilenen araç, iş paketi, parti ve önerilen aksiyon analizi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 BUSINESS VALUE -->
+      <div>
+        <div class="section-head">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title">İş Değeri</h2>
+        </div>
+        <div class="value-grid">
+          <div class="val-card">
+            <div class="val-title">Erken Risk Görünürlüğü</div>
+            <div class="val-text">Tedarikçi gecikmesinin yaratacağı araç ve teslimat partisi etkisi haftalar önceden sayısallaştırılır.</div>
+          </div>
+          <div class="val-card">
+            <div class="val-title">Sıfır Hatalı Teslimat</div>
+            <div class="val-text">Merkezi iş kuralları sayesinde eksik parçalı veya testi başarısız aracın sevkiyat onayına geçmesi engellenir.</div>
+          </div>
+          <div class="val-card">
+            <div class="val-title">Hızlı Yönetici Kararı</div>
+            <div class="val-text">Dağınık rapor toplama süresi azalır; Proje, Üretim, Satın Alma ve Kalite tek gerçek kaynakta buluşur.</div>
+          </div>
+          <div class="val-card">
+            <div class="val-title">Düşük Riskli Entegrasyon</div>
+            <div class="val-text">Mevcut ERP’yi değiştirmez; Repository soyutlaması ile aşamalı olarak canlı veritabanına bağlanır.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 TECH & VERIFICATION -->
+      <div class="grid-2">
+        <div>
+          <div class="section-head">
+            <span class="sec-num">05</span>
+            <h2 class="sec-title">Teknoloji &amp; Mimari</h2>
+          </div>
+          <div class="card-soft">
+            <p class="body-text">
+              Modüler, tip güvenli ve üretime hazır kurumsal web mimarisi. Demo Modu ile harici kurulum gerekmeden çalışır; Supabase PostgreSQL şeması hazırdır.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Next.js 15 (App Router)</span>
+              <span class="pill">React 19</span>
+              <span class="pill">TypeScript 5</span>
+              <span class="pill">Tailwind CSS v4</span>
+              <span class="pill">Recharts</span>
+              <span class="pill">Lucide Icons</span>
+              <span class="pill">Zod &amp; date-fns</span>
+              <span class="pill">PostgreSQL / Supabase (16 Tablo)</span>
+              <span class="pill">Vercel Deployment</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <span class="sec-num">06</span>
+            <h2 class="sec-title">Doğrulama &amp; Kapsam</h2>
+          </div>
+          <div class="card-soft">
+            <div class="kv-list">
+              <div class="kv">
+                <span class="kv-k">Veri Modeli &amp; Şema</span>
+                <span class="kv-v">16 İlişkisel Tablo + RLS + NUMERIC(14,2)</span>
+              </div>
+              <div class="kv">
+                <span class="kv-k">Seed Veri Tutarlılığı</span>
+                <span class="kv-v">44 Araç · 264 Aşama · 308 Kalite Kaydı</span>
+              </div>
+              <div class="kv">
+                <span class="kv-k">Otomatik Domain Testleri</span>
+                <span class="kv-v" style="color:#16845b;">10 / 10 BAŞARILI (0 Hata)</span>
+              </div>
+              <div class="kv">
+                <span class="kv-k">TypeScript &amp; Production Build</span>
+                <span class="kv-v" style="color:#16845b;">PASS (9 / 9 Route Derlendi)</span>
+              </div>
+              <div class="kv">
+                <span class="kv-k">Sonraki Adım (v1.1 Roadmap)</span>
+                <span class="kv-v">Supabase Auth · TR Dil · PDF Rapor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMO LINKS CTA -->
+      <div class="cta-box">
+        <div>
+          <div class="cta-title">Canlı Demo &amp; Kaynak Kod Bağlantıları</div>
+          <div class="cta-text">
+            Uygulama Demo Modu ile sıfır kurulumla tarayıcıda çalışır. Yapılan tüm araç güncellemeleri, kalite onayları ve risk simülasyonları yerel oturumda kalıcı olarak saklanır; Ayarlar ekranından tek tıkla başlangıç verisine sıfırlanabilir.
+          </div>
+        </div>
+        <div class="cta-links">
+          <div class="link-chip">
+            <span><em style="font-style:normal" lang="en">GitHub</em> Deposu (Kaynak Kod &amp; Dokümantasyon)</span>
+            <a href="https://github.com/BurakInceoglu/export-delivery-control">github.com/BurakInceoglu/export-delivery-control</a>
+          </div>
+          <div class="link-chip">
+            <span>Canlı Demo (<em style="font-style:normal" lang="en">Vercel Public URL</em>)</span>
+            <a href="https://export-delivery-control.vercel.app/">export-delivery-control.vercel.app</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>
+        <strong>Veri Beyanı:</strong> Kamuya açık referans parametreler (24.399.000 USD, 44 araç, 300 gün, 2027) dışındaki tüm tedarikçi, fiyat, tarih, üretim ve kalite verileri simüle edilmiştir. Bu çalışma bağımsız bir PoC olup Katmerciler tarafından geliştirilmiş, onaylanmış veya kullanılıyor olarak gösterilmemektedir.
+      </div>
+      <div class="badge-demo">DEMO DATA · SIMULATED OPS</div>
+    </footer>
+  </div>
+</body>
+</html>

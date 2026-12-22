@@ -1,6 +1,9 @@
 # EXPORT DELIVERY CONTROL
 **Order-to-Delivery Assurance Platform — Enterprise B2B PoC (v1.0.0)**
 
+**Live Demo:** https://export-delivery-control.vercel.app/  
+**Executive Brief (PDF):** [docs/EXPORT_DELIVERY_CONTROL_Executive_Brief.pdf](docs/EXPORT_DELIVERY_CONTROL_Executive_Brief.pdf)
+
 > **DEMO DATA — PUBLIC REFERENCE & SIMULATED OPERATIONS**  
 > This is an independent functional Proof of Concept (PoC) inspired by publicly disclosed export project parameters. It is **not** developed, endorsed, or used by Katmerciler. All suppliers, prices, dates, production statuses, quality records, and risk simulations are synthetic demo data.
 
